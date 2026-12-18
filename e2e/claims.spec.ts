@@ -1,4 +1,26 @@
 import {test,expect} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+test('uncompressed comparisons report the observed lengths and clear the verdict on mode change', async ({ page }) => {
+  await page.setViewportSize({ width: 380, height: 900 });
+  await page.goto('./');
+  await page.locator('#mode').selectOption('none');
+  await page.locator('#compare').click();
+  await expect(page.locator('#status')).toContainText('NO DISTINGUISHING LENGTH HERE');
+  const sizes = await page.locator('#graph .barrow strong').allTextContents();
+  expect(sizes).toHaveLength(4);
+  expect(new Set(sizes).size).toBe(1);
+  await expect(page.locator('#learning')).toContainText('does not establish general length secrecy');
+  const scan = await new AxeBuilder({ page })
+    .include('#status')
+    .include('#learning')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze();
+  expect(scan.violations).toEqual([]);
+  await page.locator('#mode').selectOption('separated');
+  await expect(page.locator('#status')).toContainText('Measurements retired');
+  await expect(page.locator('#learning')).toContainText('No verified measurement');
+});
 test('real compressed ciphertext lengths leak information even when AES-GCM checks pass',async({page})=>{
  await page.goto('./');await expect(page.locator('#compare')).toBeEnabled();await page.locator('#compare').click();
  await expect(page.locator('#status')).toContainText('LENGTH INFORMATION LEAKS');

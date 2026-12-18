@@ -9,7 +9,7 @@ A browser-only length-oracle experiment: build a synthetic response containing a
 ## Exhibits
 
 1. **Shared dictionary:** compress secret and reflection together, encrypt, authenticate, and compare four equal-length guesses to observe match-dependent size.
-2. **Independent dictionaries:** compress secret and reflected input separately, showing how this specific cross-string signal disappears in the controlled fixture.
+2. **Independent dictionaries:** compress the two inputs separately so their gzip members share no compression history. Separately compressed records can still have different lengths even when their uncompressed byte counts match.
 3. **No compression:** compare equivalent input lengths and see why this removes this particular compression signal, but not ciphertext-length leakage in general.
 4. **One measurement:** demonstrate that a single sample does not prove secrecy or let an observer confidently identify a token.
 5. **Fail closed:** malformed guesses and unsupported compression modes produce errors, not deceptively successful results.
