@@ -1,66 +1,76 @@
-name: Deploy to GitHub Pages
+name: Crypto Lab correctness and Pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
+  pages: write
+  id-token: write
 concurrency:
-  group: pages-main
-  cancel-in-progress: false
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          fetch-depth: 2
-          persist-credentials: false
-      - name: Verify the authorized source
+      - uses: actions/checkout@v7
+      - name: No reviewed-release bypass in any workflow
+        # Fleet rule, 2026-11-30, reason corrected the same day. A one-time
+        # "reviewed release" path swapped the ordinary gate for a narrower
+        # substitute, so a green Pages run proved nothing about the unit,
+        # accessibility or mutation suites. This step greps the CHECKOUT, which is
+        # the point of putting it here: the sweep that removed those paths greped
+        # working trees last fetched eleven days earlier, so it read 41 labs as
+        # clean whose pins were already upstream and left 19 more carrying a live
+        # bypass on main. An earlier version of this comment blamed the publisher
+        # for re-adding them within hours; that was this sweep's own stale-clone
+        # error, not a re-add. The bracket in each pattern stops this step matching
+        # its own source.
         run: |
           set -euo pipefail
-          [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main && "$GITHUB_RUN_ATTEMPT" == 1 ]]
-          [[ "$(git rev-parse HEAD^)" = '795bf8d5cf89f26c7c2b6919cd37017274ef3114' ]]
-          source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
-          test "$source" = '12435f7771d6ac2ebd4f8a98270750e9c42fb9598534b9e55430a6b2ed6a43f4'
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
-        with:
-          node-version: 24.24.0
-          cache: npm
-      - run: npm ci
-      - name: Check the reviewed classroom behavior and accessibility
+          if grep -rInE '[R]EVIEWED_FIX|[R]EVIEWED_PRESENTATION|[c]lassroom_release' .github/workflows; then
+            echo "::error::a reviewed-release flag is back in a workflow - the ordinary gate must not be skippable"
+            exit 1
+          fi
+          if grep -rInE 'github\.event\.[b]efore' .github/workflows; then
+            echo "::error::a push-range commit pin is back in a workflow - same mechanism, no name"
+            exit 1
+          fi
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Unit and cryptographic KATs
+        run: npm test
+      - name: Stamp deployed artifact with the precise source revision
         run: |
-          set -euo pipefail
-          npx vitest run src/length-evidence.test.ts
-          npm run build
-          npx playwright install chromium
-          npx playwright test e2e/claims.spec.ts -g 'uncompressed comparisons|a reset retires|an inconsistent round trip' --workers=1
-      - name: Match the authorized build
-        run: |
-          set -euo pipefail
-          expected=$(mktemp)
-          cat > "$expected" <<'SHA256'
-          3ea61cad727056c8d67a3e69ccc5fe859bb704d4414e2f41eff9fbf745e13ee5  dist/assets/index-Bfs6CgSk.js
-          38ecaca354a015287f8499397bf96f27ebcfe5888cf889b27d14ac6ce8647fff  dist/assets/index-BliKzi7J.css
-          e53a6e4c58954c98856d1a1f8c190aa84f790a214b257eae90a489d4adfc4e09  dist/index.html
-          SHA256
-          find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | diff -u "$expected" -
-          jq -n --arg sha "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" --arg repo "$GITHUB_REPOSITORY" '{sha:$sha,run:$run,source_sha:$sha,repository:$repo}' > dist/deployment.json
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
-        with:
-          path: dist
+          mkdir -p public
+          printf '{"source_sha":"%s","repository":"%s"}\n' "$GITHUB_SHA" "$GITHUB_REPOSITORY" > public/deployment.json
+      - name: Type-check and production build
+        run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Browser claims, genuine failures, and WCAG AA
+        run: npm run test:a11y
+      - uses: actions/configure-pages@v6
+        if: github.event_name != 'pull_request'
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with: { path: dist }
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    permissions:
-      pages: write
-      id-token: write
     steps:
       - id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+        uses: actions/deploy-pages@v5
       - name: Verify served Pages bytes match the commit built and deployed
         env:
           LIVE_URL: https://systemslibrarian.github.io/crypto-lab-compression-leak/
@@ -78,3 +88,42 @@ jobs:
           done
           echo "::error::Live Pages failed source-SHA/HTML verification; do not add catalog card"
           exit 1
+
+  # Dependabot uses the identical cryptographic, browser and accessibility gate as deploy.
+  dependabot-auto-merge:
+    needs: build
+    if: github.event_name == 'pull_request' && github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - id: meta
+        uses: dependabot/fetch-metadata@v3
+      - name: Squash-merge only after the full build gate
+        if: steps.meta.outputs.update-type != 'version-update:semver-major'
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          merged=""
+          for attempt in 1 2 3; do
+            if gh pr merge --squash --delete-branch "$PR_URL"; then
+              merged=1
+              break
+            fi
+            sleep 15
+          done
+          if [ -z "$merged" ]; then
+            echo "::warning::gate passed, but merge did not land; leaving PR open"
+            exit 0
+          fi
+          # A merge made with GITHUB_TOKEN raises no push event -- GitHub suppresses
+          # them so workflows cannot retrigger themselves -- so deploy would never run
+          # and the site would keep serving the previous build. Ask for it explicitly;
+          # a workflow_dispatch through the API is not suppressed. The dispatched run
+          # is the same gate-then-deploy pipeline, so a bad merge still ships nothing.
+          #
+          # Dispatch the file THIS lab has: it is deploy.yml, not deploy-pages.yml.
+          gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
