@@ -10,3 +10,20 @@ a{color:var(--accent);text-underline-offset:.19em;text-decoration:underline}a:ho
 .stack{min-width:0;grid-template-columns:minmax(0,1fr)}
 .stack>*{min-width:0;max-width:100%}
 .stack select,.stack input{width:100%;min-width:0;max-width:100%}
+
+#further-reading, #further-reading * { box-sizing: border-box; }
+#further-reading {
+  width: calc(100% - 2rem);
+  max-width: 1100px;
+  margin: 1.5rem auto;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+#further-reading h2 { margin-top: 0; }
+#further-reading ul { padding-left: 1.25rem; list-style: disc; }
+#further-reading li + li { margin-top: 0.9rem; }
+#further-reading a { color: var(--ink); text-decoration: underline; text-underline-offset: 0.12em; }

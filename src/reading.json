@@ -1,0 +1,18 @@
+[
+  {
+    "label": "AES component",
+    "citation": "National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023.",
+    "doi": "10.6028/NIST.FIPS.197-upd1",
+    "catalogId": "CL11485",
+    "checkedUtc": "2026-12-21",
+    "note": "The defining AES construction specification for the component named in the lab."
+  },
+  {
+    "doi": "10.17487/RFC1952",
+    "citation": "P. Deutsch. GZIP file format specification version 4.3. RFC 1952, 1996.",
+    "catalogId": null,
+    "checkedUtc": "2026-12-21",
+    "label": "GZIP format reference",
+    "note": "The lossless compression file-format specification; an Informational RFC."
+  }
+]
