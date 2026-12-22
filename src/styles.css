@@ -27,3 +27,47 @@ a{color:var(--accent);text-underline-offset:.19em;text-decoration:underline}a:ho
 #further-reading ul { padding-left: 1.25rem; list-style: disc; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--ink); text-decoration: underline; text-underline-offset: 0.12em; }
+
+/* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+#app > .challenge-callout { margin: 0 0 1.2rem; padding: .85rem 1.05rem; border: 1px solid var(--accent); border-radius: 10px; background: color-mix(in srgb, var(--accent) 14%, var(--panel)); }
+#app > .challenge-callout a { font-weight: 700; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent);
+  --student-accent-ink: var(--accent-ink);
+  --student-bg: #07171c;
+  --student-bg-raised: var(--panel-alt);
+  --student-surface: var(--panel);
+  --student-surface-2: var(--panel-alt);
+  --student-surface-3: var(--border);
+  --student-border: var(--border);
+  --student-border-strong: #65858b;
+  --student-text: var(--ink);
+  --student-text-dim: var(--text-dim);
+  --student-text-muted: var(--text-dim);
+  --student-neutral: var(--text-dim);
+  --student-neutral-bg: var(--panel-alt);
+  --student-ok: var(--safe);
+  --student-ok-bg: #0d2a24;
+  --student-ok-ink: var(--ink);
+  --student-warning: var(--warn);
+  --student-warning-bg: #2b2618;
+  --student-alarm: var(--danger);
+  --student-alarm-bg: #33201f;
+  --student-alarm-ink: var(--ink);
+  --student-mono: ui-monospace, Menlo, Consolas, monospace;
+  --student-display: system-ui, Arial, sans-serif;
+  margin-top: 1.2rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  scroll-margin-top: 1rem;
+}
+/* One game can have 58 short measurements. Show them side by side, so that the solution below stays close. */
+#student-trace { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); gap: .5rem; }
+#student-trace > :not(.student-query), #student-trace > .student-query:first-child { grid-column: 1 / -1; }
+#student-trace > .student-query { margin: 0; padding: .6rem .75rem; }
+@media (max-width: 640px) {
+  #student-trace { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

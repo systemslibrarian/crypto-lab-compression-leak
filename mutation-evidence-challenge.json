@@ -1,0 +1,352 @@
+{
+  "recordedAt": "2026-12-22T02:56:29.863Z",
+  "testFile": "src/challenge/token-recovery.test.ts",
+  "sourceSha256": "45abc0db5dd0b90f35e8dd519354b1588904113a6bc16eedbc206b72dcec8b83",
+  "baselineArtifactSha256": "59e17f4c1c584888861ec67e095de2f1b4ca409e3fd284aa15ef34756b428295",
+  "restoredArtifactSha256": "59e17f4c1c584888861ec67e095de2f1b4ca409e3fd284aa15ef34756b428295",
+  "mutations": [
+    {
+      "name": "every answer wins",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "9c4c6532a55908b43d2b09364d5f7698b5154524b7fc6c9e3a24f709245e5a1f",
+      "failedTest": "wins only with the exact token of this game"
+    },
+    {
+      "name": "capital letters do not matter",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "2477be10db98a03fd564828e7fc44b055acb1f168dfa07e0054b41c897085f56",
+      "failedTest": "wins only with the exact token of this game"
+    },
+    {
+      "name": "spaces around the token are ignored",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "82b7e4049a9763ff1d5d19a0c50633d663830bc96edd1f141bbf771b30111ed9",
+      "failedTest": "wins only with the exact token of this game"
+    },
+    {
+      "name": "the start of a token is enough",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "8c087f0a8c4f5600859c73f7135649fd72c05466937f1dcc1ac3099f135565bf",
+      "failedTest": "wins only with the exact token of this game"
+    },
+    {
+      "name": "the words may stand in any order",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "3ace051edfa7c28e851f2a0b70b5f810c66ade53c7d9b5e20531518873114b64",
+      "failedTest": "wins only with the exact token of this game"
+    },
+    {
+      "name": "the result is not passed on",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "acb7d202745243807200012c752e7acf122b93fadbc8cf85b0afb0966573d43c",
+      "failedTest": "is won by the attack in fresh games and never without its key idea"
+    },
+    {
+      "name": "the answer is judged as the other exercise",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "943c47029a30ecc58137277906ef2b77842f5d9ef2e84161c0632dba338d531c",
+      "failedTest": "records the token, the answer and every counted measurement after the game"
+    },
+    {
+      "name": "every text is on the list of candidates",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "cb1f129724c8486d87ac0aeb1cc289d338d83e5847cb57551834a0c8c070501f",
+      "failedTest": "wins only with the exact token of this game"
+    },
+    {
+      "name": "the number of parts is not checked",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "a426f24f00384bee32f0f5991f611923e31a608cce66cec4172e604046ab298e",
+      "failedTest": "wins only with the exact token of this game"
+    },
+    {
+      "name": "the ending is not checked",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "993ddfe65f488935e91e503b25a1fc4ba0a248f86ebf3954bdcbb6976ee07607",
+      "failedTest": "wins only with the exact token of this game"
+    },
+    {
+      "name": "words outside the list are possible",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "6f606a6444e9c16b8cca4a1560ba13e0d52df82f64b66c9795d0922cebe14044",
+      "failedTest": "wins only with the exact token of this game"
+    },
+    {
+      "name": "a word may be used twice",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "b311609f82988209a892910f3f8318f89afe834372bab1dc1edbc374b3feb480",
+      "failedTest": "wins only with the exact token of this game"
+    },
+    {
+      "name": "right words are counted in impossible answers",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "2c4d38b3ead84aba1ce8cae8f09a17fb94a6ef2114c6344d43ad9775ec71fbac",
+      "failedTest": "wins only with the exact token of this game"
+    },
+    {
+      "name": "a complete match counts as no right words",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "cca1d82cfc6c00426a1682ae24048ec441e1765285c5fbf9843e799eb04b9cf1",
+      "failedTest": "wins only with the exact token of this game"
+    },
+    {
+      "name": "the response keeps the token of the page",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "f2c8b7f748127e081ec2e5e9e1f262349b9f095a97e6c89371a51a9d95341260",
+      "failedTest": "agrees with the texts, streams and lengths that GNU gzip and an independent AES-GCM made"
+    },
+    {
+      "name": "every copy of the page’s token is replaced, also in the guess",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "a52955375c166b213bd3e8b77e0b2eab983781654a215946403c66817deb06b9",
+      "failedTest": "measures the same lengths as the workbench on the page for the page’s own token"
+    },
+    {
+      "name": "measure() uses separate dictionaries",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "c049e8f3d12132e56cf47b4ecd2eb2b57fb4b65d7c9f7fff5a4593bd921eb1dd",
+      "failedTest": "is won by the attack in fresh games and never without its key idea"
+    },
+    {
+      "name": "measure_separated() compresses token and guess together",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "caed2363b8c23732096350909073314183da0d27b77591c7417b2cafff8f6f5a",
+      "failedTest": "gives every guess the same length when the dictionaries are separate, whatever the token is"
+    },
+    {
+      "name": "the two texts share one dictionary",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "19a3793b6703f11be45bada786080547a434c7f1c17160a2f0ceabb89397260a",
+      "failedTest": "gives every guess the same length when the dictionaries are separate, whatever the token is"
+    },
+    {
+      "name": "the private text has another beginning",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "7f17429f4fc62c5d57e7bf0529228e3676568e0d7548ef33c877de0f491863c0",
+      "failedTest": "agrees with the texts, streams and lengths that GNU gzip and an independent AES-GCM made"
+    },
+    {
+      "name": "the public text has another ending",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "0311f7f228be6f226e1c92f8d1074c81680e9e6847c6908127793b4e91564242",
+      "failedTest": "agrees with the texts, streams and lengths that GNU gzip and an independent AES-GCM made"
+    },
+    {
+      "name": "the length leaves out the authentication tag",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "84edd87940115617bda51ce6e1f1bcd8f03bbdeb5389fdc48db44bc4d1465b0c",
+      "failedTest": "measures the same lengths as the workbench on the page for the page’s own token"
+    },
+    {
+      "name": "the length of the fixed version leaves out the authentication tag",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "0b18268f98882e6de6d3bf950e8ef91e069e528253287e1a7f144370fa88d071",
+      "failedTest": "measures the same lengths as the workbench on the page for the page’s own token"
+    },
+    {
+      "name": "the guess is not checked in the fixed version",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "0f5f913ec46379e0fef3018d930bc1d92b20e69833e7cadb45774fef55549c1d",
+      "failedTest": "stops the game on a wrong guess, a wrong return type or an argument to info()"
+    },
+    {
+      "name": "every first-exercise game has the same token",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "a1b60cfe0c62e112af8f5d0d6faa266863e4b0fc9a68d50088288c59d08f3c81",
+      "failedTest": "draws a new token, a new key and a new IV, and reaches every token"
+    },
+    {
+      "name": "the last word is never drawn first",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "98f062801c8bacd7c38f9f4f8dbaac2a3c3fa5142a7104493800c29c396bad45",
+      "failedTest": "draws a new token, a new key and a new IV, and reaches every token"
+    },
+    {
+      "name": "a word can be drawn twice",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "f7f1eb05b557d2590e9b2d01bb4559343ed45d55e378b4b0e459d347f97f0ec0",
+      "failedTest": "draws a new token, a new key and a new IV, and reaches every token"
+    },
+    {
+      "name": "values that favour the first words are kept",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "911b0eaaefcaf8b0c3381fae29ce197bfa72927288851c1e0ff27939748abd5f",
+      "failedTest": "draws again instead of favouring the first words"
+    },
+    {
+      "name": "every game uses the same key",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "255d3220bd00a1e998461e9aa8ae0c484083f6672fc4f89fbfbd5fb8ca0a2286",
+      "failedTest": "draws a new token, a new key and a new IV, and reaches every token"
+    },
+    {
+      "name": "every response uses the same IV",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "bd814934ff65935de13ae1192d9cab72d246c579eff3c8867b1e64aec4278565",
+      "failedTest": "draws a new token, a new key and a new IV, and reaches every token"
+    },
+    {
+      "name": "the first exercise allows five measurements",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "84f5893d259305c0aa6546d7a2c70ba7332a50d26362906b9a3df9190edad9b5",
+      "failedTest": "pins the limits, the word list and the values that info() discloses"
+    },
+    {
+      "name": "the second exercise allows 1,000 measurements",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "42b9bd52cabf9e57867748be9e8b85ebe033f450255fbf6ef1ea3d00c6459f50",
+      "failedTest": "pins the limits, the word list and the values that info() discloses"
+    },
+    {
+      "name": "free calls are not limited to 100",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "9bd2ca06bff5c9b2e74f30720706bd28d669119dc73bd5fd0fd1fd45523ca3cf",
+      "failedTest": "pins the limits, the word list and the values that info() discloses"
+    },
+    {
+      "name": "an answer may be very long",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "f3580230b1ab456b44db0ebbe044169cf5f3e01d7a591b5681a8b4f196ef5702",
+      "failedTest": "pins the limits, the word list and the values that info() discloses"
+    },
+    {
+      "name": "the budget is one measurement larger",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "b3372fdf01c14c137b763c0ceb8dcb8905a282a418e9b8fe46ebf13371926255",
+      "failedTest": "allows exactly the stated number of measurements and free calls"
+    },
+    {
+      "name": "the free calls have no limit of their own",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "b18b722bf04ffd1b13ab7176fe24e10c276b0e54e15a2db84d86279ca231de29",
+      "failedTest": "allows exactly the stated number of measurements and free calls"
+    },
+    {
+      "name": "measure() is free",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "ff225be5cfda350e651e318a150e69f6e72a2f52e4e2f6b3b5465e4c5f698306",
+      "failedTest": "allows exactly the stated number of measurements and free calls"
+    },
+    {
+      "name": "measure_separated() uses up a measurement",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "07e3a16ab572ba5032c9e278fb5a3450a91f4e606ea0833881f8b0521b7ec965",
+      "failedTest": "allows exactly the stated number of measurements and free calls"
+    },
+    {
+      "name": "info() discloses the token instead of the list",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "097f9a2a33ec2a6e4584486f602003d31b9f6591de8f77d71f13aa9efd443f6d",
+      "failedTest": "pins the limits, the word list and the values that info() discloses"
+    },
+    {
+      "name": "info() discloses the token in the second exercise",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "32e04d7e569f10d8d6d1f32287f02977ecd5f68cd462041935e48df1102a18aa",
+      "failedTest": "pins the limits, the word list and the values that info() discloses"
+    },
+    {
+      "name": "info() ignores an argument",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "5acca752a1d8fc709708f10a4856d4fb74b1343846966505b27a2d38dc833e1a",
+      "failedTest": "stops the game on a wrong guess, a wrong return type or an argument to info()"
+    },
+    {
+      "name": "a guess is turned into text",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "72fdf4bbebae5bfafe466e21ea799848c2d112cc75f50edc6e099832cd354ffc",
+      "failedTest": "stops the game on a wrong guess, a wrong return type or an argument to info()"
+    },
+    {
+      "name": "a bytes answer gets the general message",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "de515345f19a14658fab921f9a6d2a0bd5c24eba8a2dfcc61919c043dc62c2f1",
+      "failedTest": "stops the game on a wrong guess, a wrong return type or an argument to info()"
+    },
+    {
+      "name": "an empty answer is judged",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "9e1b04fb4293844d85b3af04466d5a830221abab8950625ea8fd6085bd38ca3b",
+      "failedTest": "stops the game on a wrong guess, a wrong return type or an argument to info()"
+    },
+    {
+      "name": "a long answer is judged",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "a3fc4c5fa24d2ae1dd70bfbca34f09065337d748a3c837fa419b0ad8f286b065",
+      "failedTest": "stops the game on a wrong guess, a wrong return type or an argument to info()"
+    },
+    {
+      "name": "a long answer needs one character more",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "035297adea7f9cc0089047aa968fb5708dc4158f490acc2175c8506d8ec1ad75",
+      "failedTest": "stops the game on a wrong guess, a wrong return type or an argument to info()"
+    },
+    {
+      "name": "an impossible answer is called a wrong token",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "20ca5560a280a21150be8847b0ef9befc04c42cc27de30a8c0185d0052fd21e2",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "the explanation counts the right words from zero",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "379d20e56bedc41d62062504641ecf13a5833539fc4325548e512b856593b3ae",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "an answer without a right word has no hint of its own",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "0e0c5d85bb17a92546037392fa5eac25ad128fac74d3ac2b8ec3953902fccee9",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "one measurement is written in the plural",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "77ad633243a2f9ee66b329fd87089dee8fb16eb70bff58ae6828250151486cff",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "the win message counts free calls as measurements",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "05fdc570da44a11805b8533f9f966c0e244e00681973a93030b748c40b8bf9cc",
+      "failedTest": "records the token, the answer and every counted measurement after the game"
+    },
+    {
+      "name": "a wrong candidate is shown as the secret token",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "0521feddca05691d11ffa973fa17027d14a5d354830a985a3d4d0b3ec7761bdf",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "free calls are recorded as measurements",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "af2d7d27cfb81338154e3eebe168da5d4be83892f2f14c031bd50207ec9bf2fd",
+      "failedTest": "records the token, the answer and every counted measurement after the game"
+    },
+    {
+      "name": "the record shows the answer as the secret token",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "024ce4e6a512aa763147048d6bd690ddd1879cc0ba312fb2e3571889b0861995",
+      "failedTest": "records the token, the answer and every counted measurement after the game"
+    },
+    {
+      "name": "the record shows the secret token as the answer",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "146b518546b4e37aaa9944ac8ca5f1499f374eb108243e25888cc14d1176f703",
+      "failedTest": "records the token, the answer and every counted measurement after the game"
+    },
+    {
+      "name": "the record says that every answer is the token",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "460d94b00b6d54dd54a5592753c8f792eb63f6ec0399b1d9bc8d2c6e61866889",
+      "failedTest": "records the token, the answer and every counted measurement after the game"
+    },
+    {
+      "name": "the record has right words in the first exercise",
+      "file": "src/challenge/token-recovery.ts",
+      "artifactSha256": "6eee5729e172decc877a235bd6c1f61ead67f4932e1d727688ff34fbe66aee9f",
+      "failedTest": "records the token, the answer and every counted measurement after the game"
+    }
+  ],
+  "allKilled": true
+}

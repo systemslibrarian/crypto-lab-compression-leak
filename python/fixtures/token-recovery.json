@@ -1,0 +1,116 @@
+{
+  "source": "Tokens and guesses chosen by hand. The response text is the one that the page describes, written out again in a separate script. No published test vectors exist for these lengths.",
+  "computed_with": "gzip 1.12 (gzip -6 -n) for every gzip stream and length, and AES-256-GCM from the Python package cryptography 51.0.1",
+  "note": "Compressors may differ by a few bytes for the same text. So the tests require the same shortest guess as here, and lengths that are at most length_tolerance bytes away.",
+  "length_tolerance": 3,
+  "record": {
+    "token": "WASP-LION-DUCK-MOTH-7",
+    "guess": "WASP-LION-",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaab",
+    "shared_text": "Content-Type: text/html\nX-Sample: Training only\n<div class=\"private\">csrf_token=WASP-LION-DUCK-MOTH-7</div>\n<p>Latest submitted lookup: csrf_token=WASP-LION-</p>\nEnd synthetic response",
+    "separated_texts": ["Content-Type: text/html\n<div class=\"private\">csrf_token=WASP-LION-DUCK-MOTH-7</div>\n", "Latest submitted lookup: csrf_token=WASP-LION-\nEnd synthetic response"],
+    "shared_gzip": "1f8b08000000000000036d8cd10a82301440dff715c3f7e163207310161459061af5164b6f399c7763bb4afe7d7e40af87734ee1900049348b878c137c29ed69b4ec216a3d7abbb2266883063fdca15d98eccccc5bab63cc131fccac0912d5c6f07e921b00f3fbb6be8af2585dc4ee569cc4b96a0e6223d3b5524c7a55ae7e241ea7d76888a0e3d6b961f219ffbb90a9576c8f1d8f0b520f645a1e207a87117ef513cd4ab8000000",
+    "separated_gzip": ["1f8b080000000000000373cecf2b49cd2bd10da92c48b5522849ad28d1cf28c9cde1b249c92c5348ce492c2eb6552a28ca2c4b2c4955b24b2e2e4a8b2fc9cf4ecdb30d770c0ed0f5f1f4f7d3750975f6d6f5f50ff1d035b7d107eab2e30200706367fc54000000", "1f8b0800000000000003f3492c492d2e51282e4dcacd2c29494d51c8c9cfcf2e2db052482e2e4a8b2fc9cf4ecdb30d770c0ed0f5f1f4f7d3e572cd4b5128aecc2bc9482dc94c56284a2d2ec8cf2b4e0500a0bba22845000000"],
+    "shared_ciphertext": "f993742d45cb02bf6266ea5fd67042ee64ec86e78774b58dff2e559669bf2c07c88351b4c01bcf4a3c274e367404c356c06808a9f2d0534acad9874dd85968d90050a4050ddf5f52d28a7c1eb0126de755e767689e6afab6fd6af236b88898527ffab9b0035d742d2051f408d84c037eb894d8c4d057b8ef9a9d92dee1fb8c69dbb667175be263c18e380c92edf1017fdfb5227631dba8839997a3d5d5402555330bd2fb0e6a40162e0385c24e143b5b2607ef72a89c4b76",
+    "separated_ciphertext": "f993742d45cb02bf6266f41dc85189135b7d54b9befff73eb4478baeae645dc81f97f5b6660e007591d528e6bf2fa9d18d370d642b85a8356f7041d58bb94afe790f88183cab3415051608cbfac7b94c1bfe5eab3411accd3f72d42852984de4ece3d7ff03ae8f8415d306508588ed2827a328829718b56d07e1936e7979db04884078b61c8dae3a870bb6a53c001af94116e3a60ddd8d80f31d48045b30e7ceb4d554e09ec48c3d4b4206eb23849eab5a0835572928ab3e2239d41119821f571e2f75a811c5909a1f890672e08a501a"
+  },
+  "lengths": [
+    {
+      "exercise": "one-of-four",
+      "token": "DUSK-FOX-7",
+      "guesses": ["DUSK-FOX-7", "DUSK-BAT-7", "DUSK-CAT-7", "DUSK-HEN-7"],
+      "right_guess": "DUSK-FOX-7",
+      "shared_lengths": [173, 177, 177, 177],
+      "separated_lengths": [197, 197, 197, 197]
+    },
+    {
+      "exercise": "one-of-four",
+      "token": "DUSK-BAT-7",
+      "guesses": ["DUSK-FOX-7", "DUSK-BAT-7", "DUSK-CAT-7", "DUSK-HEN-7"],
+      "right_guess": "DUSK-BAT-7",
+      "shared_lengths": [177, 172, 174, 178],
+      "separated_lengths": [197, 197, 197, 197]
+    },
+    {
+      "exercise": "one-of-four",
+      "token": "DUSK-CAT-7",
+      "guesses": ["DUSK-FOX-7", "DUSK-BAT-7", "DUSK-CAT-7", "DUSK-HEN-7"],
+      "right_guess": "DUSK-CAT-7",
+      "shared_lengths": [177, 174, 172, 177],
+      "separated_lengths": [197, 197, 197, 197]
+    },
+    {
+      "exercise": "one-of-four",
+      "token": "DUSK-HEN-7",
+      "guesses": ["DUSK-FOX-7", "DUSK-BAT-7", "DUSK-CAT-7", "DUSK-HEN-7"],
+      "right_guess": "DUSK-HEN-7",
+      "shared_lengths": [177, 178, 177, 173],
+      "separated_lengths": [197, 197, 197, 197]
+    },
+    {
+      "exercise": "word-by-word",
+      "token": "WASP-LION-DUCK-MOTH-7",
+      "guesses": ["DODO-", "DUCK-", "FISH-", "FROG-", "GOAT-", "HARE-", "LAMB-", "LION-", "MINK-", "MOTH-", "PONY-", "PUMA-", "TOAD-", "VOLE-", "WASP-", "WOLF-"],
+      "right_guess": "WASP-",
+      "shared_lengths": [187, 186, 188, 188, 188, 188, 188, 186, 188, 186, 188, 188, 187, 188, 184, 187],
+      "separated_lengths": [203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203]
+    },
+    {
+      "exercise": "word-by-word",
+      "token": "WASP-LION-DUCK-MOTH-7",
+      "guesses": ["WASP-DODO-", "WASP-DUCK-", "WASP-FISH-", "WASP-FROG-", "WASP-GOAT-", "WASP-HARE-", "WASP-LAMB-", "WASP-LION-", "WASP-MINK-", "WASP-MOTH-", "WASP-PONY-", "WASP-PUMA-", "WASP-TOAD-", "WASP-VOLE-", "WASP-WOLF-"],
+      "right_guess": "WASP-LION-",
+      "shared_lengths": [187, 186, 188, 188, 188, 188, 187, 184, 188, 186, 188, 188, 187, 188, 188],
+      "separated_lengths": [208, 208, 208, 208, 208, 208, 208, 208, 208, 208, 208, 208, 208, 208, 208]
+    },
+    {
+      "exercise": "word-by-word",
+      "token": "WASP-LION-DUCK-MOTH-7",
+      "guesses": ["WASP-LION-DODO-", "WASP-LION-DUCK-", "WASP-LION-FISH-", "WASP-LION-FROG-", "WASP-LION-GOAT-", "WASP-LION-HARE-", "WASP-LION-LAMB-", "WASP-LION-MINK-", "WASP-LION-MOTH-", "WASP-LION-PONY-", "WASP-LION-PUMA-", "WASP-LION-TOAD-", "WASP-LION-VOLE-", "WASP-LION-WOLF-"],
+      "right_guess": "WASP-LION-DUCK-",
+      "shared_lengths": [187, 184, 189, 189, 188, 189, 189, 189, 186, 189, 188, 188, 189, 188],
+      "separated_lengths": [213, 213, 213, 213, 213, 213, 213, 213, 213, 213, 213, 213, 213, 213]
+    },
+    {
+      "exercise": "word-by-word",
+      "token": "WASP-LION-DUCK-MOTH-7",
+      "guesses": ["WASP-LION-DUCK-DODO-", "WASP-LION-DUCK-FISH-", "WASP-LION-DUCK-FROG-", "WASP-LION-DUCK-GOAT-", "WASP-LION-DUCK-HARE-", "WASP-LION-DUCK-LAMB-", "WASP-LION-DUCK-MINK-", "WASP-LION-DUCK-MOTH-", "WASP-LION-DUCK-PONY-", "WASP-LION-DUCK-PUMA-", "WASP-LION-DUCK-TOAD-", "WASP-LION-DUCK-VOLE-", "WASP-LION-DUCK-WOLF-"],
+      "right_guess": "WASP-LION-DUCK-MOTH-",
+      "shared_lengths": [188, 189, 189, 188, 189, 189, 188, 184, 189, 188, 188, 189, 188],
+      "separated_lengths": [218, 218, 218, 218, 218, 218, 218, 218, 218, 218, 218, 218, 218]
+    },
+    {
+      "exercise": "word-by-word",
+      "token": "PUMA-HARE-TOAD-VOLE-7",
+      "guesses": ["DODO-", "DUCK-", "FISH-", "FROG-", "GOAT-", "HARE-", "LAMB-", "LION-", "MINK-", "MOTH-", "PONY-", "PUMA-", "TOAD-", "VOLE-", "WASP-", "WOLF-"],
+      "right_guess": "PUMA-",
+      "shared_lengths": [187, 187, 187, 188, 187, 186, 187, 187, 188, 187, 187, 183, 186, 186, 188, 188],
+      "separated_lengths": [203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203, 203]
+    },
+    {
+      "exercise": "word-by-word",
+      "token": "PUMA-HARE-TOAD-VOLE-7",
+      "guesses": ["PUMA-DODO-", "PUMA-DUCK-", "PUMA-FISH-", "PUMA-FROG-", "PUMA-GOAT-", "PUMA-HARE-", "PUMA-LAMB-", "PUMA-LION-", "PUMA-MINK-", "PUMA-MOTH-", "PUMA-PONY-", "PUMA-TOAD-", "PUMA-VOLE-", "PUMA-WASP-", "PUMA-WOLF-"],
+      "right_guess": "PUMA-HARE-",
+      "shared_lengths": [187, 187, 187, 188, 187, 184, 187, 187, 188, 187, 188, 186, 186, 188, 188],
+      "separated_lengths": [208, 208, 208, 208, 208, 208, 208, 208, 208, 208, 208, 208, 208, 208, 208]
+    },
+    {
+      "exercise": "word-by-word",
+      "token": "PUMA-HARE-TOAD-VOLE-7",
+      "guesses": ["PUMA-HARE-DODO-", "PUMA-HARE-DUCK-", "PUMA-HARE-FISH-", "PUMA-HARE-FROG-", "PUMA-HARE-GOAT-", "PUMA-HARE-LAMB-", "PUMA-HARE-LION-", "PUMA-HARE-MINK-", "PUMA-HARE-MOTH-", "PUMA-HARE-PONY-", "PUMA-HARE-TOAD-", "PUMA-HARE-VOLE-", "PUMA-HARE-WASP-", "PUMA-HARE-WOLF-"],
+      "right_guess": "PUMA-HARE-TOAD-",
+      "shared_lengths": [188, 188, 188, 188, 188, 188, 188, 188, 188, 189, 184, 186, 189, 189],
+      "separated_lengths": [213, 213, 213, 213, 213, 213, 213, 213, 213, 213, 213, 213, 213, 213]
+    },
+    {
+      "exercise": "word-by-word",
+      "token": "PUMA-HARE-TOAD-VOLE-7",
+      "guesses": ["PUMA-HARE-TOAD-DODO-", "PUMA-HARE-TOAD-DUCK-", "PUMA-HARE-TOAD-FISH-", "PUMA-HARE-TOAD-FROG-", "PUMA-HARE-TOAD-GOAT-", "PUMA-HARE-TOAD-LAMB-", "PUMA-HARE-TOAD-LION-", "PUMA-HARE-TOAD-MINK-", "PUMA-HARE-TOAD-MOTH-", "PUMA-HARE-TOAD-PONY-", "PUMA-HARE-TOAD-VOLE-", "PUMA-HARE-TOAD-WASP-", "PUMA-HARE-TOAD-WOLF-"],
+      "right_guess": "PUMA-HARE-TOAD-VOLE-",
+      "shared_lengths": [188, 188, 188, 188, 188, 188, 188, 188, 188, 189, 184, 189, 189],
+      "separated_lengths": [218, 218, 218, 218, 218, 218, 218, 218, 218, 218, 218, 218, 218]
+    }
+  ]
+}

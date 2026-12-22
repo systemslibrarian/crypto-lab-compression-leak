@@ -6,6 +6,8 @@
 
 A browser-only length-oracle experiment: build a synthetic response containing a fictional private token and an attacker-controlled reflected guess. Run native gzip, then real WebCrypto AES-256-GCM, and measure the *encrypted* byte length. All contents and keys stay local. No network attack is performed.
 
+In the Challenge, students write this attack themselves in Python: in every game they find a secret token, picked at random, from nothing but encrypted lengths, and they measure how often their program is right.
+
 ## Exhibits
 
 1. **Shared dictionary:** compress secret and reflection together, encrypt, authenticate, and compare four equal-length guesses to observe match-dependent size.
@@ -13,6 +15,64 @@ A browser-only length-oracle experiment: build a synthetic response containing a
 3. **No compression:** compare equivalent input lengths and see why this removes this particular compression signal, but not ciphertext-length leakage in general.
 4. **One measurement:** demonstrate that a single sample does not prove secrecy or let an observer confidently identify a token.
 5. **Fail closed:** malformed guesses and unsupported compression modes produce errors, not deceptively successful results.
+6. **Challenge:** write a Python program that recovers the token from the lengths, first among four candidates and then word by word. See [below](#challenge-recover-a-token-from-encrypted-lengths-in-python).
+
+## Challenge: Recover a Token from Encrypted Lengths in Python
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-compression-leak/#challenge) lets
+students write and run Python in the page. It has two exercises, both at intermediate level.
+
+| Exercise | The secret token | Measurements | A guess without measuring is right in |
+| --- | --- | --- | --- |
+| Four candidates | one of the four candidates of the workbench, such as `DUSK-FOX-7` | 4 | 1 game out of 4 |
+| Word by word | `WORD-WORD-WORD-WORD-7`, four different words from a public list of 16 | 100 | 1 game out of 43,680 |
+
+Every game picks a token at random and makes a new AES-256-GCM key, and every encrypted response has a
+new 96-bit IV. The program sends a guess and receives one number: the length of the response in bytes
+after gzip and AES-GCM. It never receives the text, the ciphertext or the key. A game is won only when
+the program returns exactly the secret token, as text.
+
+| Call | What it returns |
+| --- | --- |
+| `oracle.info()` | the four candidates, or the word list and the shape of a token |
+| `oracle.measure(guess)` | the length when token and guess are compressed together |
+| `oracle.measure_separated(guess)` | the length with separate gzip dictionaries for token and guess, the fixed version |
+
+Only `measure()` uses up measurements. The other two calls are free, up to 100 together in one game.
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval.
+Predicted results:
+
+- The two worked solutions win every game, because the right guess gives the shortest result. The
+  second one needs 16 + 15 + 14 + 13 = 58 measurements.
+- The starters win none. A program that takes the longest result wins none in the first exercise.
+- With `measure_separated()` all guesses that these programs compare have the same length. The first
+  solution then wins about 1 game in 4 and the second one about 1 game in 43,680.
+
+Separate dictionaries stop only references between the token and the guess. They do not hide lengths in
+general. With zlib 1.3, 160 of the 43,680 tokens make every result of `measure_separated()` 2 bytes shorter,
+because three characters appear twice in the token itself, such as `K-L` in `DUCK-LAMB-MINK-LION-7`.
+This does not change the predicted results above.
+
+The browser tests check these results in Chromium. For the second exercise, all 43,680 tokens were also
+tested one by one with three gzip programs: Chromium's zlib (as built into Node.js 22), zlib 1.3 and zlib-ng 2.3.3.
+The method of the worked solution finds every one of them. Another gzip program can give other lengths,
+so this is a measured result for these three programs and not a proof for every browser.
+
+An exception, a wrong return type, too many calls or a timeout stops the run as an error and is never
+counted as a win. The result is about this lab's small invented response and its public lists. It does
+not mean that AES-GCM is broken, and it does not say how well such an attack works on a real website.
+The attack idea is described in [RFC 7457 §2.6](https://datatracker.ietf.org/doc/html/rfc7457#section-2.6)
+(CRIME, TIME and BREACH), and the replacement of repeated text in
+[RFC 1951 §2](https://datatracker.ietf.org/doc/html/rfc1951#section-2).
+
+The response, gzip and AES-GCM are the lab's own code in `src/crypto/oracle.ts`. The rules of the game
+are in `src/challenge/token-recovery.ts`. Python runs in the browser with Pyodide, which is served
+from this site and is loaded only when you first run a program.
+
+**Python kit.** The panel links to `compression-leak-python-kit.zip`, which plays the same games on your
+own computer. It needs Python 3.10 or newer and nothing else. Its source is in
+[`python/`](python/), with its own [README](python/README.md).
 
 ## When to Use It
 
@@ -43,6 +103,15 @@ Install with `npm ci`, run `npm test`, `npm run build`, and `npm run test:a11y` 
 ## Build & Verify
 
 The suite checks real gzip bytes, two official NIST AES-256-GCM known-answer cases for SP 800-38D -- Example #1's tag over an empty plaintext, and Example #2's ciphertext and tag asserted separately over 64 bytes, ciphertext size including the 16-byte tag, genuine decrypt-and-authenticate, secret-dependent size measurements, defenses in this fixture, malformed guesses and unsupported modes. Browser tests exercise the rendered leak and mitigations.
+
+| Command | What it checks |
+| --- | --- |
+| `npm test` | 22 unit tests (12 of them for the Challenge game) and 11 tests for the Python kit |
+| `npm run test:a11y` | 22 browser tests in Chromium, 14 of them for the Challenge: both starters, solutions and controls, broken rules, shared links, and accessibility at three widths |
+| `npm run test:challenge-mutations` | puts 57 deliberate mistakes into the Challenge game, one at a time, and requires the named test to fail for each. The result is in `mutation-evidence-challenge.json` |
+
+The expected lengths in `python/fixtures/token-recovery.json` were made with GNU gzip and the Python
+package `cryptography`, not with this lab's code. The unit tests and the kit tests both compare with them.
 
 CI runs Vitest and Playwright, checks the production build, and refuses deployment on failures. After the Pages publish step, a fresh HTTP GET must return `deployment.json` identifying the exact `GITHUB_SHA` and GitHub repository, and a second GET must return HTML containing the app mount. The hosted source SHA is **deployed build identity evidence**, not a cryptographic security proof. Full negative-claim and mutation-test compliance remains subject to independent review.
 
