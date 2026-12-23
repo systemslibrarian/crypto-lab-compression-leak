@@ -1,5 +1,53 @@
 [
   {
+    "label": "Compression leaks plaintext through length",
+    "citation": "John Kelsey. Compression and Information Leakage of Plaintext. Fast Software Encryption (FSE 2002), LNCS 2365, Springer, 2002, pp. 263-276.",
+    "doi": "10.1007/3-540-45661-9_21",
+    "catalogId": "CL14495",
+    "checkedUtc": "2026-12-23",
+    "note": "Studies how compressing data before encrypting it lets the length of the ciphertext leak information about the plaintext: the signal that Exhibit 1 measures and that the Challenge uses to recover a token."
+  },
+  {
+    "label": "CRIME, TIME and BREACH in the TLS attack summary",
+    "citation": "Y. Sheffer, R. Holz, P. Saint-Andre. Summarizing Known Attacks on Transport Layer Security (TLS) and Datagram TLS (DTLS). RFC 7457, 2015.",
+    "doi": "10.17487/RFC7457",
+    "catalogId": "CL36890",
+    "checkedUtc": "2026-12-23",
+    "note": "Summarizes published attacks on TLS and DTLS; its section 2.6 on the compression attacks CRIME, TIME and BREACH is where the Challenge points for the attack idea."
+  },
+  {
+    "label": "Amplified compression side-channel attacks on DEFLATE",
+    "citation": "Yuanming Song, Lenka Mareková, Kenneth G. Paterson. Criminology: Refined Techniques for Compression Side-Channel Attacks. ACM SIGSAC Conference on Computer and Communications Security (CCS 2026), 2026, pp. 4357-4371.",
+    "doi": "10.1145/3830454.3846748",
+    "catalogId": "CL186",
+    "checkedUtc": "2026-12-23",
+    "note": "Builds query strings that steer DEFLATE, the compression method inside gzip, so that compressed-length differences grow linearly with the query instead of a few bits or bytes, and uses them to defeat noise-based countermeasures. This lab shows only the plain, unamplified signal."
+  },
+  {
+    "label": "Compression side channel on encrypted databases",
+    "citation": "Mathew Hogan, Yan Michalevsky, Saba Eskandarian. DBREACH: Stealing from Databases Using Compression Side Channels. 2023 IEEE Symposium on Security and Privacy, 2023, pp. 182-198.",
+    "doi": "10.1109/sp46215.2023.10179359",
+    "catalogId": "CL18226",
+    "checkedUtc": "2026-12-23",
+    "note": "Extracts secret strings from compressed and encrypted tables in MariaDB, MySQL and MongoDB using only approximate ciphertext sizes taken from file sizes on disk; the leak of this lab, outside the web and with noisy lengths."
+  },
+  {
+    "label": "Keeping secret and attacker data apart in compression",
+    "citation": "Taegeun Moon, Hyoungshick Kim, Sangwon Hyun. Mutexion: Mutually Exclusive Compression System for Mitigating Compression Side-Channel Attacks. ACM Transactions on the Web 16(4), 2022, pp. 1-20.",
+    "doi": "10.1145/3532850",
+    "catalogId": "CL21388",
+    "checkedUtc": "2026-12-23",
+    "note": "Compresses a whole web page but allows no matches between secret data and user-controlled data, which prevents compression side-channel attacks that rely on user-controlled data at almost the compression ratio of zlib; a finer form of the separate dictionaries of Exhibit 2 and measure_separated()."
+  },
+  {
+    "label": "Hiding message lengths with padding",
+    "citation": "Jean Paul Degabriele. Hiding the Lengths of Encrypted Messages via Gaussian Padding. ACM SIGSAC Conference on Computer and Communications Security (CCS 2021), 2021, pp. 1549-1565.",
+    "doi": "10.1145/3460120.3484590",
+    "catalogId": "CL11410",
+    "checkedUtc": "2026-12-23",
+    "note": "A formal treatment of length hiding: against an attacker who sees many ciphertexts, Gaussian padding hides lengths better than uniform padding, confirmed in experiments on the CRIME/BREACH attack. This lab adds no padding, which is why Exhibit 3 warns that lengths still leak without compression."
+  },
+  {
     "label": "AES component",
     "citation": "National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023.",
     "doi": "10.6028/NIST.FIPS.197-upd1",

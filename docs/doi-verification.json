@@ -34,6 +34,99 @@
       "catalogRowAtCheck": null,
       "catalogSearchNote": "DOI and defining title searches over both bounded halves returned no row; publisher metadata is verified and catalog identity remains unresolved.",
       "citation": "P. Deutsch. GZIP file format specification version 4.3. RFC 1952, 1996."
+    },
+    {
+      "doi": "10.1007/3-540-45661-9_21",
+      "title": "Compression and Information Leakage of Plaintext",
+      "authors": [
+        "John Kelsey"
+      ],
+      "year": 2002,
+      "venue": "Fast Software Encryption (FSE 2002), LNCS 2365",
+      "pages": "263-276",
+      "catalogId": "CL14495",
+      "citation": "John Kelsey. Compression and Information Leakage of Plaintext. Fast Software Encryption (FSE 2002), LNCS 2365, Springer, 2002, pp. 263-276.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-45661-9_21"
+    },
+    {
+      "doi": "10.17487/RFC7457",
+      "title": "Summarizing Known Attacks on Transport Layer Security (TLS) and Datagram TLS (DTLS)",
+      "authors": [
+        "Y. Sheffer",
+        "R. Holz",
+        "P. Saint-Andre"
+      ],
+      "year": 2015,
+      "venue": "RFC 7457",
+      "publisher": "RFC Editor",
+      "catalogId": "CL36890",
+      "citation": "Y. Sheffer, R. Holz, P. Saint-Andre. Summarizing Known Attacks on Transport Layer Security (TLS) and Datagram TLS (DTLS). RFC 7457, 2015.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.17487/RFC7457"
+    },
+    {
+      "doi": "10.1145/3830454.3846748",
+      "title": "Criminology: Refined Techniques for Compression Side-Channel Attacks",
+      "authors": [
+        "Yuanming Song",
+        "Lenka Mareková",
+        "Kenneth G. Paterson"
+      ],
+      "year": 2026,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS 2026)",
+      "pages": "4357-4371",
+      "catalogId": "CL186",
+      "citation": "Yuanming Song, Lenka Mareková, Kenneth G. Paterson. Criminology: Refined Techniques for Compression Side-Channel Attacks. ACM SIGSAC Conference on Computer and Communications Security (CCS 2026), 2026, pp. 4357-4371.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3830454.3846748"
+    },
+    {
+      "doi": "10.1109/sp46215.2023.10179359",
+      "title": "DBREACH: Stealing from Databases Using Compression Side Channels",
+      "authors": [
+        "Mathew Hogan",
+        "Yan Michalevsky",
+        "Saba Eskandarian"
+      ],
+      "year": 2023,
+      "venue": "2023 IEEE Symposium on Security and Privacy",
+      "pages": "182-198",
+      "catalogId": "CL18226",
+      "citation": "Mathew Hogan, Yan Michalevsky, Saba Eskandarian. DBREACH: Stealing from Databases Using Compression Side Channels. 2023 IEEE Symposium on Security and Privacy, 2023, pp. 182-198.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp46215.2023.10179359",
+      "note": "The catalog row lists no authors; the authors are those OpenAlex gives for this DOI. Title and year match the catalog row."
+    },
+    {
+      "doi": "10.1145/3532850",
+      "title": "Mutexion: Mutually Exclusive Compression System for Mitigating Compression Side-Channel Attacks",
+      "authors": [
+        "Taegeun Moon",
+        "Hyoungshick Kim",
+        "Sangwon Hyun"
+      ],
+      "year": 2022,
+      "venue": "ACM Transactions on the Web 16(4)",
+      "pages": "1-20",
+      "catalogId": "CL21388",
+      "citation": "Taegeun Moon, Hyoungshick Kim, Sangwon Hyun. Mutexion: Mutually Exclusive Compression System for Mitigating Compression Side-Channel Attacks. ACM Transactions on the Web 16(4), 2022, pp. 1-20.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3532850"
+    },
+    {
+      "doi": "10.1145/3460120.3484590",
+      "title": "Hiding the Lengths of Encrypted Messages via Gaussian Padding",
+      "authors": [
+        "Jean Paul Degabriele"
+      ],
+      "year": 2021,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS 2021)",
+      "pages": "1549-1565",
+      "catalogId": "CL11410",
+      "citation": "Jean Paul Degabriele. Hiding the Lengths of Encrypted Messages via Gaussian Padding. ACM SIGSAC Conference on Computer and Communications Security (CCS 2021), 2021, pp. 1549-1565.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3460120.3484590"
     }
   ]
 }

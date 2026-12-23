@@ -96,10 +96,6 @@ The experiment models the data-dependent size signal, not a production BREACH ex
 
 Install with `npm ci`, run `npm test`, `npm run build`, and `npm run test:a11y` before using `npm run dev`. Browser tests serve a freshly rebuilt production artifact. Do not skip the accessibility or correctness gate.
 
-## Related Demos
-
-[BREACH](https://breachattack.com/); NIST SP 800-38D (AES-GCM); gzip/DEFLATE (RFC 1952/1951). Related: [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/), [Protocol Composition](https://systemslibrarian.github.io/crypto-lab-protocol-compose/), [Order Leak](https://systemslibrarian.github.io/crypto-lab-order-leak/).
-
 ## Build & Verify
 
 The suite checks real gzip bytes, two official NIST AES-256-GCM known-answer cases for SP 800-38D -- Example #1's tag over an empty plaintext, and Example #2's ciphertext and tag asserted separately over 64 bytes, ciphertext size including the 16-byte tag, genuine decrypt-and-authenticate, secret-dependent size measurements, defenses in this fixture, malformed guesses and unsupported modes. Browser tests exercise the rendered leak and mitigations.
@@ -129,9 +125,27 @@ CI runs Vitest and Playwright, checks the production build, and refuses deployme
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Compression leaks plaintext through length.** John Kelsey. Compression and Information Leakage of Plaintext. Fast Software Encryption (FSE 2002), LNCS 2365, Springer, 2002, pp. 263-276. [doi:10.1007/3-540-45661-9_21](https://doi.org/10.1007/3-540-45661-9_21). Studies how compressing data before encrypting it lets the length of the ciphertext leak information about the plaintext: the signal that Exhibit 1 measures and that the Challenge uses to recover a token.
+- **CRIME, TIME and BREACH in the TLS attack summary.** Y. Sheffer, R. Holz, P. Saint-Andre. Summarizing Known Attacks on Transport Layer Security (TLS) and Datagram TLS (DTLS). RFC 7457, 2015. [doi:10.17487/RFC7457](https://doi.org/10.17487/RFC7457). Summarizes published attacks on TLS and DTLS; its section 2.6 on the compression attacks CRIME, TIME and BREACH is where the Challenge points for the attack idea.
+- **Amplified compression side-channel attacks on DEFLATE.** Yuanming Song, Lenka Mareková, Kenneth G. Paterson. Criminology: Refined Techniques for Compression Side-Channel Attacks. ACM SIGSAC Conference on Computer and Communications Security (CCS 2026), 2026, pp. 4357-4371. [doi:10.1145/3830454.3846748](https://doi.org/10.1145/3830454.3846748). Builds query strings that steer DEFLATE, the compression method inside gzip, so that compressed-length differences grow linearly with the query instead of a few bits or bytes, and uses them to defeat noise-based countermeasures. This lab shows only the plain, unamplified signal.
+- **Compression side channel on encrypted databases.** Mathew Hogan, Yan Michalevsky, Saba Eskandarian. DBREACH: Stealing from Databases Using Compression Side Channels. 2023 IEEE Symposium on Security and Privacy, 2023, pp. 182-198. [doi:10.1109/sp46215.2023.10179359](https://doi.org/10.1109/sp46215.2023.10179359). Extracts secret strings from compressed and encrypted tables in MariaDB, MySQL and MongoDB using only approximate ciphertext sizes taken from file sizes on disk; the leak of this lab, outside the web and with noisy lengths.
+- **Keeping secret and attacker data apart in compression.** Taegeun Moon, Hyoungshick Kim, Sangwon Hyun. Mutexion: Mutually Exclusive Compression System for Mitigating Compression Side-Channel Attacks. ACM Transactions on the Web 16(4), 2022, pp. 1-20. [doi:10.1145/3532850](https://doi.org/10.1145/3532850). Compresses a whole web page but allows no matches between secret data and user-controlled data, which prevents compression side-channel attacks that rely on user-controlled data at almost the compression ratio of zlib; a finer form of the separate dictionaries of Exhibit 2 and measure_separated().
+- **Hiding message lengths with padding.** Jean Paul Degabriele. Hiding the Lengths of Encrypted Messages via Gaussian Padding. ACM SIGSAC Conference on Computer and Communications Security (CCS 2021), 2021, pp. 1549-1565. [doi:10.1145/3460120.3484590](https://doi.org/10.1145/3460120.3484590). A formal treatment of length hiding: against an attacker who sees many ciphertexts, Gaussian padding hides lengths better than uniform padding, confirmed in experiments on the CRIME/BREACH attack. This lab adds no padding, which is why Exhibit 3 warns that lengths still leak without compression.
 - **AES component.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). The defining AES construction specification for the component named in the lab.
 - **GZIP format reference.** P. Deutsch. GZIP file format specification version 4.3. RFC 1952, 1996. [doi:10.17487/RFC1952](https://doi.org/10.17487/RFC1952). The lossless compression file-format specification; an Informational RFC.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/)
+- [Protocol Compose](https://systemslibrarian.github.io/crypto-lab-protocol-compose/)
+- [Order Leak](https://systemslibrarian.github.io/crypto-lab-order-leak/)
+
+<!-- END GENERATED RELATED DEMOS -->
