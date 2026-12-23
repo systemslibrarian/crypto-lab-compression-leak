@@ -115,12 +115,6 @@ CI runs Vitest and Playwright, checks the production build, and refuses deployme
 
 [Criminology: Refined Techniques for Compression Side-Channel Attacks](https://eprint.iacr.org/2026/1972) (Song, Mareková and Paterson, IACR ePrint 2026/1972, full version of a paper to appear at ACM CCS 2026) presents telescoping, chaining and collision-based amplification techniques that make DEFLATE compressed-length differences grow roughly linearly with query length, composes them into "CRIME automata" — crafted query strings that steer the compressor's internal state — and reports recovering a 32-byte alphanumeric secret cookie with 214.9 queries on average under uniform-length noise of up to 100 B, which the authors present as overcoming existing noise-based countermeasures such as random padding. This lab demonstrates none of the noise or padding mitigations that amplification targets, and its two comparisons sit on either side of the paper's §2.3: disabling compression is that section's default, its review of mitigations being framed for the case where "disabling compression altogether proves to be too costly"; separate gzip contexts for the secret and the reflected guess match the "separating secrets" option that review says can mitigate or potentially eliminate the side channel, with the caveats there that identifying and separating secrets is error-prone in real systems and that separately compressed secrets can still leak when different users' secrets share one plaintext. The page implements none of the paper's amplification or automata; a single sample or tied lengths remain inconclusive here, and this fixture is no evidence about how the paper's techniques perform against any real system.
 
----
-
-*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -149,3 +143,9 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in 
 - [Order Leak](https://systemslibrarian.github.io/crypto-lab-order-leak/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
