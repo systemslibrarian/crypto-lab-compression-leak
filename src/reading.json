@@ -21,7 +21,7 @@
     "doi": "10.1145/3830454.3846748",
     "catalogId": "CL186",
     "checkedUtc": "2026-12-23",
-    "note": "Builds query strings that steer DEFLATE, the compression method inside gzip, so that compressed-length differences grow linearly with the query instead of a few bits or bytes, and uses them to defeat noise-based countermeasures. This lab shows only the plain, unamplified signal."
+    "note": "Builds query strings that steer DEFLATE, the compression method inside gzip, so that compressed-length differences grow linearly with the length of the query, where earlier work saw a few bits or bytes, and uses them to defeat noise-based countermeasures. This lab shows only the plain, unamplified signal."
   },
   {
     "label": "Compression side channel on encrypted databases",
