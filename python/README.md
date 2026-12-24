@@ -55,13 +55,18 @@ python3 run_game.py my_copy.py --exercise one-of-four --trials 100
 `run_game.py` plays 10 games, prints what happened in each one, and then your success rate with a 95%
 interval. Add `--trials 100` to play more games. With more than 20 games it prints only the success rate.
 
+As on the page, your program runs in its own Python process and gets only the methods of the oracle.
+The secret values stay in the other process. Your program may use 4 seconds for each game. An error, a
+broken rule or more time than that ends the whole run, and the stopped game is not a win and not a loss.
+
 ## What is in the kit
 
 - `starters/`: programs for you to finish.
 - `solutions/`: one worked answer for each exercise. Try it yourself first.
 - `oracle.py`: the response, the two versions of compression, and the rules of the game.
 - `run_game.py`: plays the games and counts the wins.
-- `labkit/`: small helper functions, such as `xor` and `hex`. You do not need them here.
+- `labkit/`: small helper functions, such as `xor` and `hex`, and the code that runs your program in its
+  own process. You do not need them here.
 - `tests/` and `fixtures/`: checks for the kit itself. Run them with
   `python3 -m unittest discover -s tests`.
 

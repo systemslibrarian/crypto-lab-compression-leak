@@ -102,7 +102,7 @@ The suite checks real gzip bytes, two official NIST AES-256-GCM known-answer cas
 
 | Command | What it checks |
 | --- | --- |
-| `npm test` | 22 unit tests (12 of them for the Challenge game) and 11 tests for the Python kit |
+| `npm test` | 22 unit tests (12 of them for the Challenge game) and 18 tests for the Python kit |
 | `npm run test:a11y` | 22 browser tests in Chromium, 14 of them for the Challenge: both starters, solutions and controls, broken rules, shared links, and accessibility at three widths |
 | `npm run test:challenge-mutations` | puts 57 deliberate mistakes into the Challenge game, one at a time, and requires the named test to fail for each. The result is in `mutation-evidence-challenge.json` |
 
